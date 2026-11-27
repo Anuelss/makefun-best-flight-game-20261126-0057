@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky Courier — Island Run</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="scene"></div>
+
+<!-- Flight HUD: lit instruments over the 3D view -->
+<div id="hud" class="hidden" aria-label="Flight instruments">
+  <div class="hud-top">
+    <div class="hud-cluster left">
+      <div class="instrument"><span class="label">SPEED</span><span class="value" id="hud-speed">0</span><span class="unit">KT</span></div>
+      <div class="instrument"><span class="label">ALTITUDE</span><span class="value" id="hud-alt">0</span><span class="unit">FT</span></div>
+      <div class="instrument"><span class="label">HEADING</span><span class="value" id="hud-hdg">000</span><span class="unit">°</span></div>
+      <div class="instrument small"><span class="label">VERT SPEED</span><span class="value" id="hud-vsi">+0</span><span class="unit">FT/MIN</span></div>
+    </div>
+    <div class="hud-cluster center">
+      <div id="hud-compass"></div>
+      <div id="hud-objective">—</div>
+      <div id="hud-detail">—</div>
+    </div>
+    <div class="hud-cluster right">
+      <div class="instrument"><span class="label">SCORE</span><span class="value" id="hud-score">0</span></div>
+      <div class="instrument"><span class="label">TIME</span><span class="value" id="hud-time">00:00</span></div>
+    </div>
+  </div>
+
+  <div id="hud-arrow" class="hidden" title="Next objective"><span class="arrow-glyph">▲</span><span id="hud-arrow-dist">0 m</span></div>
+  <div id="hud-message" class="hidden"></div>
+  <div id="hud-stall" class="warn hidden">⚠ STALL — NOSE DOWN, FULL THROTTLE</div>
+  <div id="hud-fuel-warn" class="warn hidden">⚠ LOW FUEL — LAND AT HARBOUR FIELD TO REFUEL</div>
+
+  <div class="hud-bottom">
+    <div class="hud-cluster left">
+      <canvas id="hud-horizon" width="150" height="150" aria-label="Artificial horizon"></canvas>
+    </div>
+    <div class="hud-cluster right gauges">
+      <div class="gauge"><span class="label">THROTTLE <b id="hud-thr">0%</b></span><div class="bar"><div id="hud-thr-bar" class="bar-fill"></div></div></div>
+      <div class="gauge"><span class="label">FUEL <b id="hud-fuel-text">100%</b></span><div class="bar"><div id="hud-fuel-bar" class="bar-fill"></div></div></div>
+      <div class="gauge"><span class="label">DAMAGE</span><div class="bar"><div id="hud-dmg-bar" class="bar-fill dmg"></div></div></div>
+      <div class="keys">↑↓ pitch &nbsp; ←→ bank &nbsp; Shift/Ctrl throttle &nbsp; C camera &nbsp; P pause</div>
+    </div>
+  </div>
+</div>
+
+<!-- Title screen -->
+<div id="title-screen" class="overlay">
+  <div class="panel">
+    <h1>SKY COURIER</h1>
+    <h2>Island Run</h2>
+    <p id="title-tagline" class="tagline">Thread all 8 sky rings, fast and clean.</p>
+    <div class="missions">
+      <button class="mission-card selected" data-mission="rings">
+        <span class="m-name">1 · Ring Run</span>
+        <span class="m-desc">Thread 8 sky rings in order</span>
+      </button>
+      <button class="mission-card" data-mission="hop">
+        <span class="m-name">2 · Island Hop</span>
+        <span class="m-desc">Land on all 3 island strips</span>
+      </button>
+      <button class="mission-card" data-mission="dash">
+        <span class="m-name">3 · Courier Dash</span>
+        <span class="m-desc">Deliver the parcel, beat the clock</span>
+      </button>
+    </div>
+    <p id="title-brief" class="brief"></p>
+    <button id="start-button" class="big-button">TAKE OFF</button>
+    <p class="controls">Fly with keyboard or mouse: <b>↑ ↓</b> pitch, <b>← →</b> bank &amp; turn, <b>Shift</b> / <b>Ctrl</b> throttle, hold the mouse to steer. <b>C</b> switches to the cockpit, <b>P</b> pauses, <b>R</b> restarts, <b>M</b> mutes. Land gently on a strip to refuel and repair your nerve.</p>
+  </div>
+</div>
+
+<!-- Pause -->
+<div id="pause-screen" class="overlay hidden">
+  <div class="panel small">
+    <h2>Paused</h2>
+    <p>Press P or Esc to keep flying.</p>
+  </div>
+</div>
+
+<!-- End of sortie -->
+<div id="end-screen" class="overlay hidden">
+  <div class="panel small">
+    <h2 id="end-title">Sortie complete!</h2>
+    <div id="end-lines" class="end-lines"></div>
+    <button id="restart-button" class="big-button">FLY AGAIN (R)</button>
+    <button id="title-button" class="ghost-button">Change mission</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
